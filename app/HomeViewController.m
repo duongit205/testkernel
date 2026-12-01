@@ -182,9 +182,15 @@
     stats.axis = UILayoutConstraintAxisHorizontal;
     stats.distribution = UIStackViewDistributionFillEqually;
     stats.spacing = 8;
-    [stats addArrangedSubview:[self statBox:@"GAME" value:&_gameStateLabel initial:@"CHƯA CHẠY" color:COL_SUB]];
-    [stats addArrangedSubview:[self statBox:@"MÔI TRƯỜNG" value:&_envStateLabel initial:@"—" color:COL_GREEN]];
-    [stats addArrangedSubview:[self statBox:@"ESP" value:&_injectLabel initial:@"—" color:COL_SUB]];
+    UILabel *gameLbl = nil;
+    UILabel *envLbl = nil;
+    UILabel *injectLbl = nil;
+    [stats addArrangedSubview:[self statBox:@"GAME" value:&gameLbl initial:@"CHƯA CHẠY" color:COL_SUB]];
+    [stats addArrangedSubview:[self statBox:@"MÔI TRƯỜNG" value:&envLbl initial:@"—" color:COL_GREEN]];
+    [stats addArrangedSubview:[self statBox:@"ESP" value:&injectLbl initial:@"—" color:COL_SUB]];
+    _gameStateLabel = gameLbl;
+    _envStateLabel = envLbl;
+    _injectLabel = injectLbl;
     [cv addArrangedSubview:stats];
 
     /* --- nút LAUNCH: spawn game kèm dylib --- */

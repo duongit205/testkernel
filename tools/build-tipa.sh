@@ -87,14 +87,14 @@ build_bin ffkerneld \
 echo "==> [2/5] $NAME (app)"
 build_bin "$NAME" \
   "$CFLAGS_COMMON -fobjc-arc -I$ROOT/app -I$ROOT/shared" \
-  "-framework UIKit -framework Foundation -framework QuartzCore" \
+  "-framework UIKit -framework Foundation -framework QuartzCore -framework CoreGraphics" \
   app/*.m
 
 # ---------- 3. dylib inject ----------
 echo "==> [3/5] libesp.dylib (vẽ trong process game)"
 build_bin libesp \
   "$CFLAGS_COMMON -fobjc-arc -I$ROOT/shared" \
-  "-dynamiclib -install_name @rpath/libesp.dylib -framework UIKit -framework Foundation -framework QuartzCore" \
+  "-dynamiclib -install_name @rpath/libesp.dylib -framework UIKit -framework Foundation -framework QuartzCore -framework CoreGraphics" \
   inject/libesp.m
 
 # ---------- 4. đóng gói bundle ----------

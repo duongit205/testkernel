@@ -1,0 +1,9 @@
+Package: com.ff.kerneloverlay
+Name: FF Kernel Overlay
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Lớp vẽ ESP (line + box) cho FF Kernel — chỉ đọc shared memory, không inject vào game.
+Maintainer: you
+Author: you
+Section: Tweaks
+Depends: mobilesubstrate

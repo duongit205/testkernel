@@ -1,0 +1,138 @@
+HƯỚNG DẪN BUILD .TIPA TRÊN GITHUB — FF Kernel v3
+(không cần Mac, không cần cài gì trên máy tính)
+
+Bản v3 chỉ build 1 file duy nhất: FFKernel.tipa
+Không còn .deb, không cần Sileo, không cần Theos.
+================================================================
+
+
+PHẦN 0 — BẠN CẦN GÌ
+--------------------
+- File zip project (mình gửi kèm): FFKernel-src-v3.zip
+- Tài khoản GitHub đã xác minh email (nếu chưa xác minh, Actions sẽ không chạy)
+- Repo trên GitHub (repo cũ của bạn vẫn dùng được)
+
+
+PHẦN 1 — ĐƯA CODE LÊN GITHUB
+----------------------------
+1. Giải nén FFKernel-src-v3.zip trên máy Windows.
+   Trong thư mục giải nén bạn sẽ thấy:
+     .github   app   daemon   inject   offsets   shared   tools   docs
+     README.md   STATUS.md   HUONG-DAN-GITHUB-BUILD-TIPA.txt
+
+2. Mở repo của bạn trên github.com (ví dụ: duongit205/testkernel)
+
+3. Xoá thư mục overlay cũ (nếu còn):
+   - Bấm vào thư mục overlay -> biểu tượng ... -> Delete directory -> Commit
+
+4. Bấm "Add file" -> "Upload files"
+
+5. QUAN TRỌNG — kéo đúng cách:
+   - Mở thư mục đã giải nén, bôi đen TẤT CẢ các mục bên trong
+     (.github, app, daemon, inject, offsets, shared, tools, docs, các file .md, .txt)
+   - Kéo tất cả vào khung upload của GitHub
+   - TUYỆT ĐỐI KHÔNG kéo cả thư mục cha (sẽ ra một lớp thừa, code nằm sai chỗ)
+
+6. Thư mục .github là thư mục ẨN trên Windows:
+   - Mở File Explorer -> tab View -> bật "Hidden items"
+   - Nếu vẫn không thấy: gõ .github vào thanh địa chỉ để vào thẳng, rồi kéo file
+     build.yml lên GitHub bằng đường dẫn .github/workflows/build.yml
+   - Nếu thiếu file .github/workflows/build.yml thì GitHub Actions KHÔNG có gì để chạy
+     -> đây là lỗi phổ biến nhất
+
+7. Kéo xuống dưới, ô commit ghi: Update v3 - 1 tipa, khong deb
+   -> bấm "Commit changes"
+
+
+PHẦN 2 — CHẠY BUILD
+-------------------
+1. Vào tab "Actions" (trên cùng repo)
+2. Cột trái chọn "build-tipa"
+3. Nếu có dòng xanh "I understand my workflows, go ahead and enable them" -> bấm vào
+4. Bên phải bấm "Run workflow" -> branch: main -> bấm nút xanh "Run workflow"
+5. Đợi ~10 giây, bấm F5. Sẽ có dòng mới "build-tipa #N" ghi "Manually run by ..."
+6. Bấm vào dòng đó -> bấm job "build" bên trái để xem log
+
+Thời gian chạy thật: khoảng 5-8 phút (cài ldid + build 3 target).
+Nếu job đỏ ngay 1-2 giây và không có bước nào chạy: đó là lỗi label runner,
+bản v3 đã đổi sang macos-latest nên trường hợp này không còn.
+
+
+PHẦN 3 — TẢI FILE .TIPA
+-----------------------
+1. Khi job xanh hết, ở cuối trang lượt chạy có mục "Artifacts"
+2. Bấm "FFKernel-tipa" -> tải về file zip
+3. Giải nén -> được FFKernel.tipa
+4. Chuyển file sang iPhone (AirDrop / iCloud Drive / Telegram)
+
+
+PHẦN 4 — CÀI VÀ DÙNG
+--------------------
+1. Mở file .tipa bằng TrollStore -> Install
+2. Mở app FF Kernel:
+   - Tab Home phải thấy 3 dấu ✓ : môi trường, Kernel Bridge, Self-Test R/W
+   - Nếu Kernel Bridge ✗ -> mở Dopamine, bật KRW, respring, vào app bấm "Check"
+   - Nếu Self-Test FAIL -> tab Settings, dán offsets.conf đúng build, Lưu, Restart daemon
+3. Bật công tắc "Enable HUD"
+4. Bấm "▶ LAUNCH GAME"
+5. Game mở lên sẽ thấy nút tròn "FF" ở góc màn hình — bấm vào để bật/tắt
+   Line / Box / Máu / Tên / Khoảng cách
+
+LƯU Ý QUAN TRỌNG:
+- Luôn mở game bằng nút LAUNCH GAME trong app.
+- Đừng bấm icon Free Fire ngoài màn hình Home: mở kiểu đó game không có dylib,
+  sẽ không có ESP và cũng không có nút FF.
+- Muốn tắt: bấm "■ Tắt game" trong app.
+
+Nếu bấm LAUNCH mà game chưa hiện lên: bấm nút Home một lần — game đang chạy sẵn,
+nó sẽ hiện ra. (Đừng bấm icon game ngoài Home.)
+
+
+PHẦN 5 — KHI NÀO ESP MỚI VẼ RA
+------------------------------
+Thấy nút FF trong game = inject thành công.
+Nhưng muốn có line/box thì còn 1 bước: điền offset Unity.
+
+Hiện app có: đọc kernel ✓, chạy trong game ✓, vẽ ✓
+Còn thiếu: địa chỉ matrix + list entity của đúng bản Free Fire bạn chơi.
+
+Cách lấy (làm sau, khi app đã chạy ổn):
+1. Lấy file UnityFramework của game (bản đang cài trên máy)
+2. Chạy Il2CppDumper trên Windows
+3. Tìm offset của camera matrix và list player
+4. Điền vào offsets.conf (tab Settings):
+     matrix_off = ...
+     list_off   = ...
+     ent_hp     = ...
+     ent_name   = ...
+5. Lưu -> Restart daemon -> vào game bật HUD
+
+Chi tiết trong docs/OFFSETS.md
+
+
+LỖI THƯỜNG GẶP
+--------------
+[X] Job đỏ 2 giây, không có log
+    -> label runner sai. Bản v3 dùng macos-latest, kiểm tra dòng 9 file build.yml
+
+[X] "Upload artifact" đỏ, không tìm thấy build/FFKernel.tipa
+    -> bước "Build .tipa" phía trên đã fail. Mở bước đó, gửi mình 20 dòng cuối
+
+[X] Build đỏ ở ffkerneld / libesp
+    -> gửi mình tên bước + 20 dòng log cuối, mình sửa đúng dòng
+
+[X] Cài TrollStore báo lỗi chữ ký
+    -> vẫn bấm Install, TrollStore sẽ tự ký lại. Nếu vẫn lỗi, gửi ảnh
+
+[X] App mở lên, Kernel Bridge ✗
+    -> Dopamine: bật KRW (Kernel Read/Write), respring, mở app bấm Check
+
+[X] Có nút FF nhưng không có line
+    -> chưa có offset Unity (xem Phần 5)
+
+
+GHI NHỚ 3 ĐIỂM DỄ SAI NHẤT
+--------------------------
+1. .github là thư mục ẨN — phải bật "Hidden items" mới thấy
+2. Kéo các mục BÊN TRONG thư mục đã giải nén, không kéo cả thư mục cha
+3. GitHub phải xác minh email thì Actions mới chạy được

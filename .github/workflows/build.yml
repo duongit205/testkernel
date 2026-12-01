@@ -15,7 +15,6 @@ jobs:
 
       - name: Build .tipa
         run: |
-          chmod +x tools/build-tipa.sh
           bash tools/build-tipa.sh
 
       - name: Upload artifact

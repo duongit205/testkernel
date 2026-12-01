@@ -1,0 +1,26 @@
+name: build-tipa
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ldid
+        run: brew install ldid
+
+      - name: Build .tipa
+        run: |
+          chmod +x tools/build-tipa.sh
+          bash tools/build-tipa.sh
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FFKernel-tipa
+          path: build/FFKernel.tipa
+          retention-days: 14

@@ -34,7 +34,9 @@ extern char **environ;
 
 - (BOOL)ensureShm
 {
-    if (self.shm) return YES;
+    /* v4.1 FIX: phải đọc ivar _shm, KHÔNG dùng self.shm —
+       self.shm đi qua getter bên dưới, getter lại gọi ensureShm => đệ quy vô hạn, tràn stack, app crash ngay khi launch. */
+    if (_shm) return YES;
 
     mkdir("/var/mobile/Library/FFKernel", 0755);
 
@@ -58,8 +60,8 @@ extern char **environ;
     }
 
     chmod(ESP_SHM_PATH, 0666);
-    self.shmFD = fd;
-    self.shm   = sh;
+    _shmFD = fd;
+    _shm   = sh;
     return YES;
 }
 

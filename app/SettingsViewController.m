@@ -59,6 +59,7 @@
 
     [bar addArrangedSubview:save];
     [bar addArrangedSubview:restart];
+    [self.view addSubview:bar];
 
     [NSLayoutConstraint activateConstraints:@[
         [_hint.topAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.topAnchor constant:12],
@@ -75,7 +76,6 @@
         [bar.bottomAnchor constraintEqualToAnchor:self.view.safeAreaLayoutGuide.bottomAnchor constant:-12],
         [bar.heightAnchor constraintEqualToConstant:46],
     ]];
-    [self.view addSubview:bar];
 
     [self loadConf];
 }

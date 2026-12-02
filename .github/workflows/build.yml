@@ -15,6 +15,10 @@ jobs:
           xcodebuild -version || true
           xcrun --sdk iphoneos --show-sdk-path || true
           uname -m
+          echo "--- version trong source ---"
+          grep -n 'FF_VERSION_STR\|FF_BUILD_STR' app/FFVersion.h || true
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' app/Info.plist || true
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' app/Info.plist || true
 
       - name: Install ldid
         run: |
@@ -24,12 +28,27 @@ jobs:
       - name: Build .tipa
         run: |
           chmod +x tools/build-tipa.sh
-          bash tools/build-tipa.sh
+          bash tools/build-tipa.sh 2>&1 | tee build.log
+          echo "---- xac nhan bundle sau khi build ----"
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/Payload/FFKernel.app/Info.plist
+          /usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' build/Payload/FFKernel.app/Info.plist
+          if grep -q "BUILD VERSION" build.log; then grep "BUILD VERSION" build.log; fi
+
+      - name: Version into env
+        id: v
+        run: |
+          VER=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' build/Payload/FFKernel.app/Info.plist)
+          BLD=$(/usr/libexec/PlistBuddy -c 'Print :CFBundleVersion' build/Payload/FFKernel.app/Info.plist)
+          echo "ver=$VER" >> $GITHUB_OUTPUT
+          echo "bld=$BLD" >> $GITHUB_OUTPUT
+          echo "Artifact se ten: FFKernel-v$VER-$BLD"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: FFKernel-tipa
-          path: build/FFKernel.tipa
+          name: FFKernel-v${{ steps.v.outputs.ver }}-${{ steps.v.outputs.bld }}
+          path: |
+            build/FFKernel.tipa
+            build.log
           if-no-files-found: error
           retention-days: 14

@@ -22,11 +22,12 @@ jobs:
 
       - name: Install ldid
         run: |
-          brew install ldid || brew upgrade ldid || true
-          ldid --version || echo "ldid missing -> TrollStore sẽ tự ký"
+          brew install ldid-procursus || brew upgrade ldid-procursus || true
+          command -v ldid || echo "ldid missing -> TrollStore sẽ tự ký"
 
       - name: Build .tipa
         run: |
+          set -o pipefail
           chmod +x tools/build-tipa.sh
           bash tools/build-tipa.sh 2>&1 | tee build.log
           echo "---- xac nhan bundle sau khi build ----"

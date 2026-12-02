@@ -68,7 +68,7 @@
     return row;
 }
 
-- (UIView *)statBox:(NSString *)caption value:(UILabel **)outValue initial:(NSString *)init color:(UIColor *)c
+- (UIView *)statBox:(NSString *)caption value:(UILabel * __strong *)outValue initial:(NSString *)init color:(UIColor *)c
 {
     UIView *box = [UIView new];
     box.backgroundColor = COL_CARD2;

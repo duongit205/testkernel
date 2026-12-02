@@ -22,7 +22,7 @@ extern char **environ;
 /* Free Fire: VN / global / TH / ID */
 static NSArray<NSString *> *FFBundlePrefixes(void)
 {
-    return @[ @"com.garena.game.kgvn",
+    return @[ @"com.garena.ffvn",
               @"com.dts.freefireth",
               @"com.dts.freefiremax",
               @"com.garena.game.kgth",
